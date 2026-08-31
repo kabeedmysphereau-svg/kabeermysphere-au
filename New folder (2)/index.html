@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOIR JOURNAL — Dark Article Journal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================
+           GLOBAL
+        ========================================= */
+
+        :root {
+            --black: #070707;
+            --black-2: #0d0d0d;
+            --black-3: #121212;
+            --card: #111111;
+            --border: #242424;
+            --white: #ffffff;
+            --text: #eeeeee;
+            --muted: #969696;
+            --pink: #f2a1c7;
+            --pink-dark: #d77fa8;
+            --shadow: 0 20px 60px rgba(0, 0, 0, .35);
+            --radius: 22px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--black);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ::selection {
+            background: var(--pink);
+            color: #000;
+        }
+
+        /* =========================================
+           SCROLLBAR
+        ========================================= */
+
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 20px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--pink);
+        }
+
+        /* =========================================
+           CONTAINER
+        ========================================= */
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7, 7, 7, .88);
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .nav-inner {
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo-mark {
+            width: 35px;
+            height: 35px;
+            border: 1px solid var(--pink);
+            display: grid;
+            place-items: center;
+            color: var(--pink);
+            font-size: 15px;
+            transform: rotate(45deg);
+        }
+
+        .logo-mark span {
+            transform: rotate(-45deg);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #bdbdbd;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink);
+        }
+
+        .post-btn {
+            border: 0;
+            background: var(--pink);
+            color: #080808;
+            padding: 12px 19px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .post-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+            min-height: 610px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            right: -180px;
+            top: -120px;
+            background: rgba(242, 161, 199, .11);
+            filter: blur(100px);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            left: -160px;
+            bottom: -150px;
+            background: rgba(255, 255, 255, .04);
+            filter: blur(90px);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+        }
+
+        .eyebrow {
+            color: var(--pink);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(55px, 8vw, 105px);
+            line-height: .98;
+            letter-spacing: -4px;
+            color: var(--white);
+            margin-bottom: 28px;
+        }
+
+        .hero h1 span {
+            color: var(--pink);
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 650px;
+            color: #a4a4a4;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            border-radius: 50px;
+            padding: 14px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .primary-btn {
+            border: 1px solid var(--pink);
+            background: var(--pink);
+            color: #080808;
+        }
+
+        .primary-btn:hover {
+            background: transparent;
+            color: var(--pink);
+        }
+
+        .secondary-btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        /* =========================================
+           SECTION
+        ========================================= */
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 30px;
+            margin-bottom: 42px;
+        }
+
+        .section-heading h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(38px, 5vw, 58px);
+            color: white;
+            line-height: 1;
+        }
+
+        .section-heading p {
+            max-width: 440px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================================
+           CONTROLS
+        ========================================= */
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 52px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--black-2);
+            color: white;
+            padding: 0 18px 0 47px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--pink);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            height: 52px;
+            padding: 0 17px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--black-2);
+            color: #999;
+            transition: .3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--pink);
+            color: #080808;
+            border-color: var(--pink);
+        }
+
+        /* =========================================
+           FEATURED ARTICLE
+        ========================================= */
+
+        .featured {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            min-height: 450px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--black-2);
+            margin-bottom: 70px;
+        }
+
+        .featured-image {
+            min-height: 450px;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, .15), rgba(0, 0, 0, .35)),
+                url("https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=85") center/cover;
+        }
+
+        .featured-content {
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tag {
+            display: inline-flex;
+            width: fit-content;
+            color: var(--pink);
+            border: 1px solid rgba(242, 161, 199, .35);
+            background: rgba(242, 161, 199, .07);
+            padding: 6px 11px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .featured h3 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 4vw, 50px);
+            line-height: 1.1;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .featured p {
+            color: #909090;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .article-meta {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .read-btn {
+            width: fit-content;
+            padding: 12px 20px;
+            background: white;
+            color: black;
+            border-radius: 50px;
+            border: 0;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .read-btn:hover {
+            background: var(--pink);
+        }
+
+        /* =========================================
+           ARTICLE GRID
+        ========================================= */
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .article-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: .35s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-7px);
+            border-color: #3b3b3b;
+            box-shadow: var(--shadow);
+        }
+
+        .article-image {
+            height: 225px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .article-content {
+            padding: 24px;
+        }
+
+        .article-content .tag {
+            margin-bottom: 13px;
+        }
+
+        .article-title {
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            line-height: 1.2;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .article-excerpt {
+            color: #818181;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #202020;
+            padding-top: 17px;
+        }
+
+        .card-date {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #1b1b1b;
+            border: 1px solid #292929;
+            color: #aaa;
+            transition: .3s;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        .like-btn.liked {
+            color: var(--pink);
+            border-color: var(--pink);
+        }
+
+        .delete-btn:hover {
+            color: #ff7777;
+            border-color: #ff7777;
+        }
+
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 70px 20px;
+            border: 1px dashed #292929;
+            border-radius: var(--radius);
+            color: #666;
+        }
+
+        .empty-state h3 {
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        /* =========================================
+           STATS
+        ========================================= */
+
+        .stats {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: #090909;
+            padding: 50px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+        }
+
+        .stat {
+            border-right: 1px solid #222;
+        }
+
+        .stat:last-child {
+            border-right: 0;
+        }
+
+        .stat strong {
+            display: block;
+            font-family: "Playfair Display", serif;
+            font-size: 48px;
+            color: white;
+        }
+
+        .stat span {
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* =========================================
+           POST MODAL
+        ========================================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, .78);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: min(700px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #101010;
+            border: 1px solid #2a2a2a;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, .7);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .modal-header h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 35px;
+            color: white;
+        }
+
+        .close-modal {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1d1d1d;
+            color: #aaa;
+            border: 1px solid #2a2a2a;
+            font-size: 20px;
+        }
+
+        .close-modal:hover {
+            color: var(--pink);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #aaa;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            border: 1px solid #292929;
+            background: #080808;
+            color: white;
+            border-radius: 12px;
+            padding: 14px 15px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--pink);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 180px;
+        }
+
+        select.form-control {
+            appearance: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-article {
+            width: 100%;
+            padding: 15px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--pink);
+            color: #080808;
+            font-weight: 800;
+            margin-top: 5px;
+            transition: .3s;
+        }
+
+        .submit-article:hover {
+            background: white;
+        }
+
+        /* =========================================
+           ARTICLE READER MODAL
+        ========================================= */
+
+        .reader-box {
+            width: min(850px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #0c0c0c;
+            border: 1px solid #292929;
+            border-radius: 25px;
+        }
+
+        .reader-image {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+        }
+
+        .reader-content {
+            padding: 45px;
+        }
+
+        .reader-content h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(35px, 5vw, 60px);
+            line-height: 1.05;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .reader-info {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .reader-text {
+            color: #b2b2b2;
+            font-size: 17px;
+            line-height: 2;
+            white-space: pre-line;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 60px 0 30px;
+            background: #050505;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 50px;
+        }
+
+        .footer-brand p {
+            color: #666;
+            max-width: 380px;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: grid;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            color: #666;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--pink);
+        }
+
+        .copyright {
+            padding-top: 25px;
+            border-top: 1px solid #1b1b1b;
+            color: #555;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .featured {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                min-height: 320px;
+            }
+
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .container {
+                width: min(100% - 28px, 1180px);
+            }
+
+            .nav-inner {
+                height: 68px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .post-btn {
+                padding: 10px 14px;
+            }
+
+            .hero {
+                min-height: 580px;
+            }
+
+            .hero h1 {
+                font-size: 58px;
+                letter-spacing: -3px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+
+            .section-heading {
+                display: block;
+            }
+
+            .section-heading p {
+                margin-top: 15px;
+            }
+
+            .featured-content {
+                padding: 30px;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .stat {
+                border-right: 0;
+                border-bottom: 1px solid #222;
+                padding-bottom: 25px;
+            }
+
+            .stat:last-child {
+                border-bottom: 0;
+                padding-bottom: 0;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-box {
+                padding: 25px;
+            }
+
+            .reader-content {
+                padding: 28px;
+            }
+
+            .reader-image {
+                height: 230px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .copyright {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================= -->
+
+    <header class="navbar">
+        <div class="container nav-inner">
+
+            <a href="#" class="logo">
+                <div class="logo-mark">
+                    <img src="WhatsApp Image 2026-08-31 at 11.01.39 AM.jpeg" alt="">
+                </div>
+                MY SPHERE
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#articles">Articles</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+            <button class="post-btn" onclick="openPostModal()">
+                + Post Article
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- =========================================
+         HERO
+    ========================================= -->
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        Independent Digital Journal
+                    </div>
+
+                    <h1>
+                        Ideas in the
+                        <span>Dark.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        A modern space for stories, ideas, culture and
+                        perspectives. Read thoughtful articles and publish
+                        your own voice in a beautiful editorial journal.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#articles" class="primary-btn">
+                            Explore Articles
+                        </a>
+
+                        <button class="secondary-btn" onclick="openPostModal()">
+                            Write an Article
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             FEATURED
+        ========================================= -->
+
+        <section id="articles">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">Editor's Choice</div>
+                        <h2>Featured Story</h2>
+                    </div>
+
+                    <p>
+                        Discover the story currently selected by our editorial
+                        desk.
+                    </p>
+                </div>
+
+                <article class="featured">
+
+                    <div class="featured-image"></div>
+
+                    <div class="featured-content">
+
+                        <span class="tag">Featured</span>
+
+                        <h3>
+                            The Quiet Power of Slowing Down
+                        </h3>
+
+                        <p>
+                            In a world obsessed with speed, slowing down can
+                            become an unexpected form of freedom. Here is why
+                            intentional living matters more than ever.
+                        </p>
+
+                        <div class="article-meta">
+                            By NOIR Editorial · 6 min read · August 2026
+                        </div>
+
+                        <button class="read-btn" onclick="openFeaturedArticle()">
+                            Read Story →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =========================================
+                     CONTROLS
+                ========================================= -->
+
+                <div class="controls">
+
+                    <div class="search-box">
+                        <span class="search-icon">⌕</span>
+
+                        <input type="text" id="searchInput" placeholder="Search articles..." oninput="renderArticles()">
+                    </div>
+
+                    <div class="category-filter">
+
+                        <button class="category-btn active" data-category="All" onclick="setCategory('All', this)">
+                            All
+                        </button>
+
+                        <button class="category-btn" data-category="Culture" onclick="setCategory('Culture', this)">
+                            Culture
+                        </button>
+
+                        <button class="category-btn" data-category="Lifestyle" onclick="setCategory('Lifestyle', this)">
+                            Lifestyle
+                        </button>
+
+                        <button class="category-btn" data-category="Technology"
+                            onclick="setCategory('Technology', this)">
+                            Technology
+                        </button>
+
+                        <button class="category-btn" data-category="Business" onclick="setCategory('Business', this)">
+                            Business
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     ARTICLES
+                ========================================= -->
+
+                <div class="articles-grid" id="articlesGrid"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             STATS
+        ========================================= -->
+
+        <div class="stats">
+
+            <div class="container">
+
+                <div class="stats-grid">
+
+                    <div class="stat">
+                        <strong id="articleCount">0</strong>
+                        <span>Articles</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong id="likeCount">0</strong>
+                        <span>Total Likes</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>∞</strong>
+                        <span>Ideas</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             ABOUT
+        ========================================= -->
+
+        <section id="about">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">About The Journal</div>
+                        <h2>A place for your voice.</h2>
+                    </div>
+
+                    <p>
+                        NOIR JOURNAL is a simple editorial platform where
+                        anyone can write, publish and discover meaningful
+                        stories.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         POST ARTICLE MODAL
+    ========================================= -->
+
+    <div class="modal" id="postModal">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <h2>Publish Article</h2>
+
+                <button class="close-modal" onclick="closePostModal()">
+                    ×
+                </button>
+
+            </div>
+
+            <form id="articleForm">
+
+                <div class="form-group">
+
+                    <label>Article Title</label>
+
+                    <input type="text" class="form-control" id="articleTitle" placeholder="Enter article title..."
+                        required>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>Author</label>
+
+                        <input type="text" class="form-control" id="articleAuthor" placeholder="Your name" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Category</label>
+
+                        <select class="form-control" id="articleCategory">
+
+                            <option>Culture</option>
+                            <option>Lifestyle</option>
+                            <option>Technology</option>
+                            <option>Business</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Image URL</label>
+
+                    <input type="url" class="form-control" id="articleImage"
+                        placeholder="https://example.com/image.jpg">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Article Content</label>
+
+                    <textarea class="form-control" id="articleContent" placeholder="Write your article here..."
+                        required></textarea>
+
+                </div>
+
+
+                <button type="submit" class="submit-article">
+                    Publish Article
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         ARTICLE READER
+    ========================================= -->
+
+    <div class="modal" id="readerModal">
+
+        <div class="reader-box">
+
+            <img id="readerImage" class="reader-image" src="" alt="Article">
+
+            <div class="reader-content">
+
+                <span class="tag" id="readerCategory">
+                    Culture
+                </span>
+
+                <h2 id="readerTitle">
+                    Article Title
+                </h2>
+
+                <div class="reader-info" id="readerInfo"></div>
+
+                <div class="reader-text" id="readerText"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <a href="#" class="logo">
+                        <div class="logo-mark">
+                            <span>N</span>
+                        </div>
+                        NOIR JOURNAL
+                    </a>
+
+                    <p>
+                        A dark editorial journal for thoughtful stories,
+                        creative ideas and independent voices.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <div class="footer-title">
+                        EXPLORE
+                    </div>
+
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#articles">Articles</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+
+                </div>
+
+
+                <div>
+
+                    <div class="footer-title">
+                        CATEGORIES
+                    </div>
+
+                    <ul class="footer-links">
+                        <li><a href="#">Culture</a></li>
+                        <li><a href="#">Lifestyle</a></li>
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Business</a></li>
+                    </ul>
+
+                </div>
+                <div>
+
+                    <div class="footer-title">
+                       Contect Us
+                    </div>
+
+                    <ul class="footer-links">
+                        <li><a href="#">03170450546</a></li>
+                        <li><a href="#">anjumkabeer627@gmail.com</a></li>
+                        <li><a href="https://www.facebook.com/SeoExpert56">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/seo_expert.07?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==">Instagram</a></li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+
+                <span>
+                    © 2026 NOIR JOURNAL. All rights reserved.
+                </span>
+
+                <span>
+                    Made for stories.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        /* =========================================
+           DEFAULT ARTICLES
+        ========================================= */
+
+        const defaultArticles = [
+
+            {
+                id: 1,
+
+                title: "Why Digital Minimalism Matters",
+
+                author: "Ayesha Khan",
+
+                category: "Lifestyle",
+
+                image:
+                    "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=80",
+
+                content:
+                    "Our digital lives have become increasingly crowded. Notifications, endless feeds and constant information can make it difficult to focus on what actually matters.\n\nDigital minimalism is not about abandoning technology. It is about choosing technology intentionally.\n\nWhen we remove unnecessary digital noise, we create more space for creativity, relationships and meaningful work.",
+
+                date: "August 30, 2026",
+
+                likes: 8
+            },
+
+
+            {
+                id: 2,
+
+                title: "The Future of Creative Work",
+
+                author: "Hamza Ali",
+
+                category: "Technology",
+
+                image:
+                    "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+
+                content:
+                    "Technology is changing the way creative people work. From artificial intelligence to collaborative tools, the modern creator has access to possibilities that were unimaginable a decade ago.\n\nThe future will not simply be about using more technology. It will be about using the right tools to amplify human creativity.",
+
+                date: "August 28, 2026",
+
+                likes: 12
+            },
+
+
+            {
+                id: 3,
+
+                title: "Why Small Ideas Become Big",
+
+                author: "Sara Ahmed",
+
+                category: "Business",
+
+                image:
+                    "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80",
+
+                content:
+                    "Every successful project starts with an idea. The difference between an idea and a real business is execution.\n\nSmall experiments allow people to test their assumptions, learn quickly and improve before investing too much.\n\nStart small. Learn fast. Build something people actually need.",
+
+                date: "August 26, 2026",
+
+                likes: 5
+            },
+
+
+            {
+                id: 4,
+
+                title: "The Art of Being Present",
+
+                author: "Noor Fatima",
+
+                category: "Culture",
+
+                image:
+                    "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80",
+
+                content:
+                    "Being present is becoming increasingly difficult in a world filled with distractions.\n\nSometimes the most powerful thing we can do is simply pay attention — to a conversation, a walk, a meal or a quiet moment.\n\nPresence turns ordinary moments into meaningful experiences.",
+
+                date: "August 24, 2026",
+
+                likes: 9
+            }
+
+        ];
+
+
+        /* =========================================
+           LOCAL STORAGE
+        ========================================= */
+
+        let articles =
+            JSON.parse(localStorage.getItem("noirArticles"))
+            || defaultArticles;
+
+
+        let selectedCategory = "All";
+
+
+        function saveArticles() {
+
+            localStorage.setItem(
+                "noirArticles",
+                JSON.stringify(articles)
+            );
+
+        }
+
+
+        /* =========================================
+           RENDER ARTICLES
+        ========================================= */
+
+        function renderArticles() {
+
+            const grid =
+                document.getElementById("articlesGrid");
+
+            const search =
+                document
+                    .getElementById("searchInput")
+                    .value
+                    .toLowerCase()
+                    .trim();
+
+
+            const filtered =
+                articles.filter(article => {
+
+                    const categoryMatch =
+                        selectedCategory === "All"
+                        || article.category === selectedCategory;
+
+
+                    const searchMatch =
+                        article.title
+                            .toLowerCase()
+                            .includes(search)
+                        ||
+                        article.author
+                            .toLowerCase()
+                            .includes(search)
+                        ||
+                        article.content
+                            .toLowerCase()
+                            .includes(search);
+
+
+                    return categoryMatch && searchMatch;
+
+                });
+
+
+            grid.innerHTML = "";
+
+
+            if (filtered.length === 0) {
+
+                grid.innerHTML = `
+
+                    <div class="empty-state">
+
+                        <h3>No articles found</h3>
+
+                        <p>
+                            Try another search or publish your first article.
+                        </p>
+
+                    </div>
+
+                `;
+
+                updateStats();
+
+                return;
+            }
+
+
+            filtered.forEach(article => {
+
+                const card =
+                    document.createElement("article");
+
+                card.className = "article-card";
+
+
+                const excerpt =
+                    article.content
+                        .replace(/\n/g, " ")
+                        .substring(0, 125);
+
+
+                card.innerHTML = `
+
+                    <img
+                        class="article-image"
+                        src="${article.image || 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80'}"
+                        alt="${escapeHTML(article.title)}"
+                        onerror="this.src='https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80'">
+
+
+                    <div class="article-content">
+
+                        <span class="tag">
+                            ${escapeHTML(article.category)}
+                        </span>
+
+                        <h3 class="article-title">
+                            ${escapeHTML(article.title)}
+                        </h3>
+
+                        <p class="article-excerpt">
+                            ${escapeHTML(excerpt)}...
+                        </p>
+
+                        <div class="card-footer">
+
+                            <span class="card-date">
+                                ${escapeHTML(article.date)}
+                            </span>
+
+                            <div class="card-actions">
+
+                                <button
+                                    class="icon-btn like-btn ${article.liked ? 'liked' : ''}"
+                                    onclick="likeArticle(${article.id})"
+                                    title="Like">
+                                    ♥
+                                    ${article.likes || 0}
+                                </button>
+
+                                <button
+                                    class="icon-btn"
+                                    onclick="openArticle(${article.id})"
+                                    title="Read">
+                                    ↗
+                                </button>
+
+                                <button
+                                    class="icon-btn delete-btn"
+                                    onclick="deleteArticle(${article.id})"
+                                    title="Delete">
+                                    ×
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+
+                grid.appendChild(card);
+
+            });
+
+
+            updateStats();
+
+        }
+
+
+        /* =========================================
+           ESCAPE HTML
+        ========================================= */
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = text;
+
+            return div.innerHTML;
+
+        }
+
+
+        /* =========================================
+           CATEGORY
+        ========================================= */
+
+        function setCategory(category, button) {
+
+            selectedCategory = category;
+
+
+            document
+                .querySelectorAll(".category-btn")
+                .forEach(btn =>
+                    btn.classList.remove("active")
+                );
+
+
+            button.classList.add("active");
+
+
+            renderArticles();
+
+        }
+
+
+        /* =========================================
+           POST MODAL
+        ========================================= */
+
+        function openPostModal() {
+
+            document
+                .getElementById("postModal")
+                .classList.add("show");
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        function closePostModal() {
+
+            document
+                .getElementById("postModal")
+                .classList.remove("show");
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        /* =========================================
+           CREATE ARTICLE
+        ========================================= */
+
+        document
+            .getElementById("articleForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+
+                const title =
+                    document
+                        .getElementById("articleTitle")
+                        .value
+                        .trim();
+
+
+                const author =
+                    document
+                        .getElementById("articleAuthor")
+                        .value
+                        .trim();
+
+
+                const category =
+                    document
+                        .getElementById("articleCategory")
+                        .value;
+
+
+                const image =
+                    document
+                        .getElementById("articleImage")
+                        .value
+                        .trim();
+
+
+                const content =
+                    document
+                        .getElementById("articleContent")
+                        .value
+                        .trim();
+
+
+                const newArticle = {
+
+                    id: Date.now(),
+
+                    title: title,
+
+                    author: author,
+
+                    category: category,
+
+                    image:
+                        image ||
+                        "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80",
+
+                    content: content,
+
+                    date:
+                        new Date().toLocaleDateString(
+                            "en-US",
+                            {
+                                month: "long",
+                                day: "numeric",
+                                year: "numeric"
+                            }
+                        ),
+
+                    likes: 0,
+
+                    liked: false
+
+                };
+
+
+                articles.unshift(newArticle);
+
+                saveArticles();
+
+                renderArticles();
+
+                this.reset();
+
+                closePostModal();
+
+
+                document
+                    .getElementById("articles")
+                    .scrollIntoView({
+                        behavior: "smooth"
+                    });
+
+            });
+
+
+        /* =========================================
+           OPEN ARTICLE
+        ========================================= */
+
+        function openArticle(id) {
+
+            const article =
+                articles.find(
+                    item => item.id === id
+                );
+
+
+            if (!article) return;
+
+
+            document
+                .getElementById("readerImage")
+                .src = article.image;
+
+
+            document
+                .getElementById("readerCategory")
+                .textContent = article.category;
+
+
+            document
+                .getElementById("readerTitle")
+                .textContent = article.title;
+
+
+            document
+                .getElementById("readerInfo")
+                .textContent =
+                `By ${article.author} · ${article.date} · ${article.likes || 0} likes`;
+
+
+            document
+                .getElementById("readerText")
+                .textContent = article.content;
+
+
+            document
+                .getElementById("readerModal")
+                .classList.add("show");
+
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        /* =========================================
+           FEATURED ARTICLE
+        ========================================= */
+
+        function openFeaturedArticle() {
+
+            document
+                .getElementById("readerImage")
+                .src =
+                "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=85";
+
+
+            document
+                .getElementById("readerCategory")
+                .textContent =
+                "Featured";
+
+
+            document
+                .getElementById("readerTitle")
+                .textContent =
+                "The Quiet Power of Slowing Down";
+
+
+            document
+                .getElementById("readerInfo")
+                .textContent =
+                "By NOIR Editorial · August 2026";
+
+
+            document
+                .getElementById("readerText")
+                .textContent =
+                `Modern life rewards speed.
+
+We answer messages quickly, move between tasks constantly and measure productivity by how much we can accomplish in a single day.
+
+But there is another way to live.
+
+Slowing down does not mean becoming less ambitious. It means becoming more intentional.
+
+When we stop reacting to everything around us, we begin to notice what actually deserves our attention.
+
+A slower morning can create a better day. A quiet walk can produce a better idea. A thoughtful conversation can become more valuable than hundreds of digital interactions.
+
+The world will continue moving quickly.
+
+We do not always have to move with it.`;
+
+
+            document
+                .getElementById("readerModal")
+                .classList.add("show");
+
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        /* =========================================
+           CLOSE READER
+        ========================================= */
+
+        document
+            .getElementById("readerModal")
+            .addEventListener("click", function (event) {
+
+                if (event.target === this) {
+
+                    this.classList.remove("show");
+
+                    document.body.style.overflow = "";
+
+                }
+
+            });
+
+
+        document
+            .getElementById("postModal")
+            .addEventListener("click", function (event) {
+
+                if (event.target === this) {
+
+                    closePostModal();
+
+                }
+
+            });
+
+
+        /* =========================================
+           LIKE ARTICLE
+        ========================================= */
+
+        function likeArticle(id) {
+
+            const article =
+                articles.find(
+                    item => item.id === id
+                );
+
+
+            if (!article) return;
+
+
+            if (article.liked) {
+
+                article.likes =
+                    Math.max(
+                        0,
+                        (article.likes || 0) - 1
+                    );
+
+                article.liked = false;
+
+            } else {
+
+                article.likes =
+                    (article.likes || 0) + 1;
+
+                article.liked = true;
+
+            }
+
+
+            saveArticles();
+
+            renderArticles();
+
+        }
+
+
+        /* =========================================
+           DELETE ARTICLE
+        ========================================= */
+
+        function deleteArticle(id) {
+
+            const article =
+                articles.find(
+                    item => item.id === id
+                );
+
+
+            if (!article) return;
+
+
+            const confirmDelete =
+                confirm(
+                    `Delete "${article.title}"?`
+                );
+
+
+            if (!confirmDelete) return;
+
+
+            articles =
+                articles.filter(
+                    item => item.id !== id
+                );
+
+
+            saveArticles();
+
+            renderArticles();
+
+        }
+
+
+        /* =========================================
+           STATS
+        ========================================= */
+
+        function updateStats() {
+
+            const totalLikes =
+                articles.reduce(
+                    (total, article) =>
+                        total + (article.likes || 0),
+                    0
+                );
+
+
+            document
+                .getElementById("articleCount")
+                .textContent = articles.length;
+
+
+            document
+                .getElementById("likeCount")
+                .textContent = totalLikes;
+
+        }
+
+
+        /* =========================================
+           ESC KEY
+        ========================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key === "Escape") {
+
+                    closePostModal();
+
+                    document
+                        .getElementById("readerModal")
+                        .classList.remove("show");
+
+                    document.body.style.overflow = "";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================
+           INITIAL LOAD
+        ========================================= */
+
+        renderArticles();
+
+    </script>
+
+</body>
+
+</html>
